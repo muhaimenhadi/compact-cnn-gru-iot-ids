@@ -212,7 +212,7 @@ def main():
     frame = pd.DataFrame(results)
     metrics = ["FP", "FN", "FPR", "recall", "roc_auc", "average_precision", "accuracy", "macro_f1"]
     frame.groupby(["model", "cohort", "operating_point"])[metrics].agg(["mean", "std"]).to_csv(output / "external-summary.csv")
-    existing = args.project / "INASS Journal" / "INASS-Revision-Files" / "github" / "code-for-github" / "evidence" / "external" / "external-results.csv"
+    existing = Path(__file__).resolve().parent / "evidence" / "external" / "external-results.csv"
     if existing.is_file():
         prior = pd.read_csv(existing)
         assert {"cnn_gru", "cnn_lstm", "cnn"} <= set(prior["model"])
